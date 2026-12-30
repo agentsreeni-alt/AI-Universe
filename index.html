@@ -34,11 +34,56 @@ nav{position:fixed;top:3px;left:0;right:0;z-index:1000;background:rgba(10,12,16,
 .page-body{padding-top:calc(var(--nav-h) + 3px)}
 
 /* ── HERO ── */
-.hero{padding:70px 32px 56px;max-width:960px;margin:0 auto;text-align:center}
+.hero{padding:84px 32px 60px;max-width:1120px;margin:0 auto}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,70px);align-items:center}
+.hero-copy{min-width:0}
+.hero-copy .hero-sub{margin:0 0 28px}
+.hero-copy .hero-stats{justify-content:flex-start}
+.hero-copy .hstat{padding:10px 14px;min-width:80px;text-align:left}
+.hero-copy .hstat-lbl,.hero-copy .scroll-hint{color:#a9b5cb}
+.hero-copy .scroll-hint{align-items:flex-start;text-align:left}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.hero-cta{border:1px solid var(--border);border-radius:9px;padding:12px 17px;font:600 .9rem 'Space Grotesk',sans-serif;cursor:pointer;color:var(--text);background:var(--card);transition:border-color .2s,background .2s}
+.hero-cta.primary{background:#356dd1;border-color:#669dfb;color:#fff;box-shadow:0 6px 18px rgba(40,90,185,.23)}
+.hero-cta:hover{border-color:var(--a1);background:#1b2940}
+.hero-cta.primary:hover{background:#255fbf}
+.hero-map{position:relative;isolation:isolate;overflow:hidden;padding:26px;border:1px solid #2b3446;border-radius:24px;background:linear-gradient(152deg,#181e2a,#10141d 68%);box-shadow:0 24px 60px rgba(0,0,0,.32)}
+.hero-map::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.28;background-image:linear-gradient(rgba(123,151,203,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(123,151,203,.12) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(160deg,#000,transparent 72%)}
+.map-kicker{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#a0b8df}
+.map-title{font-size:1.25rem;line-height:1.3;font-weight:600;margin:5px 0 6px;letter-spacing:-.02em}
+.map-note{font-size:.82rem;color:#a9b5cb;margin-bottom:22px}
+.map-route{display:grid;gap:14px}
+.map-stop{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:15px;border:1px solid #354257;border-radius:12px;background:#1b2432;color:var(--text);font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.map-stop:nth-child(2){margin-left:9px;width:calc(100% - 9px);background:#1c2340;border-color:#4b416f}
+.map-stop:nth-child(3){margin-left:18px;width:calc(100% - 18px);background:#142e31;border-color:#286159}
+.map-stop:hover{transform:translateY(-2px);border-color:#a7c4f8;background:#253650}
+.map-stop:nth-child(2):hover{background:#2a2a4c}
+.map-stop:nth-child(3):hover{background:#19413f}
+.map-num{height:42px;width:42px;border-radius:10px;display:grid;place-items:center;background:#263d5d;color:#a6cbff;font:700 .82rem 'Space Mono',monospace}
+.map-stop:nth-child(2) .map-num{background:#373057;color:#d5bfff}
+.map-stop:nth-child(3) .map-num{background:#21514b;color:#a4f2d6}
+.map-stop strong{display:block;font-size:.94rem;line-height:1.35;margin-bottom:3px}
+.map-stop small{display:block;color:#aab6cc;font-size:.74rem;line-height:1.45}
+.map-arrow{font-size:1.15rem;color:#a6cbff}
+.map-stop:nth-child(2) .map-arrow{color:#d5bfff}
+.map-stop:nth-child(3) .map-arrow{color:#a4f2d6}
+.hero-map button:focus-visible,.hero-cta:focus-visible,.nav-btn:focus-visible,#btt:focus-visible{outline:2px solid #b0d0ff;outline-offset:3px}
+@media(max-width:820px){
+  .hero{padding-top:56px}
+  .hero-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-map{max-width:600px;width:100%}
+}
+@media(max-width:400px){
+  .hero-map{padding:18px}
+  .map-stop{padding:12px;gap:9px;grid-template-columns:36px minmax(0,1fr) auto}
+  .map-num{width:36px;height:36px}
+  .map-stop:nth-child(n){margin-left:0;width:100%}
+  .hero-copy .hstat{min-width:70px;padding:9px 12px}
+}
 .hero-pill{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--a3);display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,212,170,.3);padding:5px 16px;border-radius:20px;margin-bottom:24px}
 .hero-dot{width:7px;height:7px;border-radius:50%;background:var(--a3);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;background:linear-gradient(135deg,#fff 25%,var(--a1) 55%,var(--a2) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px}
+.hero h1{font-size:clamp(2.35rem,4.8vw,4.1rem);font-weight:700;letter-spacing:-.045em;line-height:1.04;color:#f0f4fc;margin-bottom:20px}
 .hero-sub{font-size:1.05rem;color:var(--dim);max-width:680px;margin:0 auto 32px}
 .hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
 .hstat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 20px;text-align:center}
@@ -208,8 +253,13 @@ nav{position:fixed;top:3px;left:0;right:0;z-index:1000;background:rgba(10,12,16,
 .tl-b{color:var(--dim);font-size:.83rem;line-height:1.6}
 
 /* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.reveal.visible{opacity:1;transform:none}
+.motion-ready .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.motion-ready .reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .motion-ready .reveal,.motion-ready .reveal.visible{opacity:1;transform:none}
+  .map-stop:hover,.card:hover,.pb:hover,.skcard:hover,.spoke:hover,#btt:hover{transform:none}
+}
 
 /* ── CODE ── */
 code{font-family:'Space Mono',monospace;font-size:.79rem;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:4px;color:var(--a3)}
@@ -260,16 +310,46 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
 
 <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
 <div id="hero" class="hero">
-  <div class="hero-pill"><span class="hero-dot"></span>Complete Visual Guide — 2025</div>
-  <h1>The AI Universe,<br>Explained Simply</h1>
-  <p class="hero-sub">From raw datasets to autonomous agents — every concept demystified with flow diagrams, live simulators, and zero jargon required. For non-technical and technical people alike.</p>
-  <div class="hero-stats">
-    <div class="hstat"><div class="hstat-num">14</div><div class="hstat-lbl">Sections</div></div>
-    <div class="hstat"><div class="hstat-num">50+</div><div class="hstat-lbl">Concepts</div></div>
-    <div class="hstat"><div class="hstat-num">2</div><div class="hstat-lbl">Live Demos</div></div>
-    <div class="hstat"><div class="hstat-num">∞</div><div class="hstat-lbl">Clarity</div></div>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <div class="hero-pill"><span class="hero-dot"></span>Complete Visual Guide — 2025</div>
+      <h1>The AI Universe,<br>Explained Simply</h1>
+      <p class="hero-sub">From raw datasets to autonomous agents — every concept demystified with flow diagrams, live simulators, and zero jargon required. For non-technical and technical people alike.</p>
+      <div class="hero-actions">
+        <button type="button" class="hero-cta primary" onclick="goTo('what-is-ai')">Start with the basics <span aria-hidden="true">→</span></button>
+        <button type="button" class="hero-cta" onclick="goTo('rag')">Explore the RAG demo</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">14</div><div class="hstat-lbl">Sections</div></div>
+        <div class="hstat"><div class="hstat-num">50+</div><div class="hstat-lbl">Concepts</div></div>
+        <div class="hstat"><div class="hstat-num">2</div><div class="hstat-lbl">Live Demos</div></div>
+        <div class="hstat"><div class="hstat-num">∞</div><div class="hstat-lbl">Clarity</div></div>
+      </div>
+      <div class="scroll-hint"><div class="scroll-arrow" aria-hidden="true">↓</div>Scroll to explore</div>
+    </div>
+    <aside class="hero-map" aria-labelledby="map-title">
+      <div class="map-kicker">Your learning route</div>
+      <h2 class="map-title" id="map-title">From model to agent</h2>
+      <p class="map-note">Three connected chapters in the guide. Select a starting point.</p>
+      <div class="map-route">
+        <button type="button" class="map-stop" onclick="goTo('what-is-ai')">
+          <span class="map-num" aria-hidden="true">01</span>
+          <span><strong>Learn the foundations</strong><small>AI, machine learning, LLMs &amp; datasets</small></span>
+          <span class="map-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="map-stop" onclick="goTo('rag')">
+          <span class="map-num" aria-hidden="true">02</span>
+          <span><strong>Ground the answer</strong><small>Retrieval-augmented generation &amp; context</small></span>
+          <span class="map-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button type="button" class="map-stop" onclick="goTo('skills')">
+          <span class="map-num" aria-hidden="true">03</span>
+          <span><strong>Build agent workflows</strong><small>Skills, agents, co-workers &amp; protocols</small></span>
+          <span class="map-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </aside>
   </div>
-  <div class="scroll-hint"><div class="scroll-arrow">↓</div>Scroll to explore</div>
 </div>
 
 <!-- ═══════════════════════════════════════ S1 — WHAT IS AI ═══════════════════════════════════════ -->
@@ -997,12 +1077,13 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
 
 <script>
 // ─── NAVIGATION — pure JS, no <a href> anchors that cause page navigation ───
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function goTo(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const navH = document.querySelector('nav').offsetHeight + 8;
   const top = el.getBoundingClientRect().top + window.scrollY - navH;
-  window.scrollTo({ top, behavior: 'smooth' });
+  window.scrollTo({ top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
 }
 
 // ─── PROGRESS BAR ───
@@ -1034,10 +1115,13 @@ function updateActiveNav() {
 }
 
 // ─── SCROLL REVEAL ───
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.documentElement.classList.add('motion-ready');
+}
 
 // ─── ACCORDION ───
 function togAcc(hd) {
@@ -1090,7 +1174,7 @@ function runRAGSim() {
       document.getElementById(ids[i]).innerHTML = content[i];
       document.getElementById(sid).classList.add('show');
     }, delay);
-    delay += 420;
+    delay += reduceMotion.matches ? 0 : 420;
   });
 }
 
