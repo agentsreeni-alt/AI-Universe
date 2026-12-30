@@ -150,7 +150,9 @@ nav{position:fixed;top:3px;left:0;right:0;z-index:1000;background:rgba(10,12,16,
 .example strong{color:var(--a3)}
 
 /* ── TABLE ── */
-.tbl{width:100%;border-collapse:collapse;margin:18px 0;font-size:.86rem}
+.table-scroll{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;margin:18px 0;scrollbar-width:thin;scrollbar-color:#526480 var(--surface)}
+.table-scroll:focus-visible{outline:2px solid #b0d0ff;outline-offset:3px}
+.tbl{width:100%;border-collapse:collapse;margin:0;font-size:.86rem}
 .tbl th{background:var(--surface);color:var(--dim);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
 .tbl td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
 .tbl tr:hover td{background:rgba(255,255,255,.015)}
@@ -466,7 +468,8 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     <strong style="color:var(--a3)">🚗 Analogy:</strong> A model is like a car engine. A 4-cylinder (small model) is fast and fuel-efficient for daily commutes. A V8 (large model) is powerful but expensive to run. You pick the right engine for the job — not always the biggest.
   </div>
 
-  <table class="tbl">
+  <div class="table-scroll" role="region" aria-label="AI model comparison" tabindex="0">
+    <table class="tbl">
     <tr><th>Model</th><th>Company</th><th>Key Strength</th><th>Best For</th><th>Context</th></tr>
     <tr><td><strong>GPT-4o</strong></td><td>OpenAI</td><td>Fast multimodal (text+image+audio)</td><td>General tasks, vision, real-time</td><td>128K</td></tr>
     <tr><td><strong>Claude 3.7 Sonnet</strong></td><td>Anthropic</td><td>Reasoning, long context, safety</td><td>Enterprise docs, analysis, agents</td><td>200K</td></tr>
@@ -475,6 +478,7 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     <tr><td><strong>Mistral Large 2</strong></td><td>Mistral AI</td><td>Efficiency, multilingual, European</td><td>EU compliance, code, cost-efficiency</td><td>128K</td></tr>
     <tr><td><strong>DeepSeek R1</strong></td><td>DeepSeek</td><td>Chain-of-thought reasoning, low cost</td><td>Math, coding, complex reasoning</td><td>64K</td></tr>
   </table>
+  </div>
 
   <h3 style="font-size:.97rem;font-weight:600;margin:28px 0 14px;color:var(--dim)">Model Types by Capability</h3>
   <div class="g3">
@@ -586,7 +590,8 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
   </div>
 
   <h3 style="font-size:.97rem;font-weight:600;margin:28px 0 14px;color:var(--dim)">RAG vs Fine-tuning — When to Use Which</h3>
-  <table class="tbl">
+  <div class="table-scroll" role="region" aria-label="RAG and fine-tuning comparison" tabindex="0">
+    <table class="tbl">
     <tr><th>Factor</th><th>RAG</th><th>Fine-tuning</th></tr>
     <tr><td><strong>Knowledge freshness</strong></td><td class="ok">✅ Real-time (update vector DB)</td><td class="no">❌ Requires retraining</td></tr>
     <tr><td><strong>Cost</strong></td><td class="ok">✅ Cheap — just an embedding pipeline</td><td class="no">❌ Expensive GPU compute</td></tr>
@@ -595,6 +600,7 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     <tr><td><strong>Domain expertise depth</strong></td><td>Good</td><td class="ok">✅ Better for deep specialization</td></tr>
     <tr><td><strong>Best combination</strong></td><td colspan="2" style="color:var(--a3);text-align:center">✨ RAG + Fine-tuning together — specialized behavior AND live grounded knowledge</td></tr>
   </table>
+  </div>
 
   <h3 style="font-size:.97rem;font-weight:600;margin:28px 0 14px;color:var(--dim)">RAG in the Real World — 6 Enterprise Use Cases</h3>
   <div class="g3">
@@ -669,7 +675,8 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     </div>
   </div>
 
-  <table class="tbl" style="margin-top:20px">
+  <div class="table-scroll" role="region" aria-label="Chatbot and AI agent comparison" tabindex="0" style="margin-top:20px">
+    <table class="tbl">
     <tr><th>Dimension</th><th>Chatbot / Pure LLM</th><th>AI Agent</th></tr>
     <tr><td><strong>Interaction pattern</strong></td><td>One question → one answer</td><td>One goal → multiple autonomous steps</td></tr>
     <tr><td><strong>Tool use</strong></td><td class="no">None — text only</td><td class="ok">Calls APIs, searches, runs code</td></tr>
@@ -677,6 +684,7 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     <tr><td><strong>Autonomy</strong></td><td>Human needed every step</td><td class="ok">Works independently on complex tasks</td></tr>
     <tr><td><strong>Real example</strong></td><td>"Summarize this email"</td><td>"Monitor my inbox, summarize daily, flag urgent items, create Jira tickets for bugs"</td></tr>
   </table>
+  </div>
 </section>
 
 <!-- ═══════════════════════════════════════ S8 — CO-WORKERS / MULTI-AGENT ═══════════════════════════════════════ -->
@@ -975,7 +983,8 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
   <h2 class="sec-title">AI Platforms — Where You Build</h2>
   <p class="sec-sub">Enterprise AI is built on platforms that handle infrastructure, model access, RAG pipelines, agent orchestration, and deployment at scale. Here are the major ones.</p>
 
-  <table class="tbl">
+  <div class="table-scroll" role="region" aria-label="Enterprise AI platform comparison" tabindex="0">
+    <table class="tbl">
     <tr><th>Platform</th><th>Vendor</th><th>What It Provides</th><th>Best For</th></tr>
     <tr><td><strong>Vertex AI</strong></td><td>Google Cloud</td><td>Model Garden, Agent Builder, Vertex AI Search (RAG), fine-tuning, Workbench</td><td>Google Cloud shops, enterprise RAG, multi-model</td></tr>
     <tr><td><strong>Azure OpenAI</strong></td><td>Microsoft</td><td>GPT models, Azure AI Search, Semantic Kernel, Copilot Studio</td><td>Microsoft/Office ecosystem, enterprise compliance</td></tr>
@@ -984,6 +993,7 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:.82rem;b
     <tr><td><strong>LangChain / LangGraph</strong></td><td>Open Source</td><td>Agent framework, chain orchestration, RAG tooling, multi-agent graphs</td><td>Custom agent development, rapid prototyping</td></tr>
     <tr><td><strong>Claude.ai / Anthropic API</strong></td><td>Anthropic</td><td>Claude models, 200K context, MCP servers, Computer Use, Projects</td><td>Long-context analysis, safe enterprise AI, agentic tasks</td></tr>
   </table>
+  </div>
 </section>
 
 <!-- ═══════════════════════════════════════ S14 — GLOSSARY ═══════════════════════════════════════ -->
